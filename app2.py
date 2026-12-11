@@ -75,7 +75,7 @@ def signup():
         # Create new user
         users_collection.insert_one({
             "username": username,
-            "password": password,
+            "password": generate_password_hash(password),
             "login_count": 0,
             "last_login": None,
             "created_at": datetime.now()
