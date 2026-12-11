@@ -103,10 +103,9 @@ def login():
             "username": username
         })
 
-        print("User found:", user)
+        from werkzeug.security import generate_password_hash, check_password_hash
 
-        if user and user["password"] == password:
-
+        if user and check_password_hash(user["password"], password):
             # Update login information in MongoDB
             users_collection.update_one(
                 {"_id": user["_id"]},
